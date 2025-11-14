@@ -108,10 +108,10 @@
             // 
             // richTextBoxMessages
             // 
-            richTextBoxMessages.Location = new Point(29, 731);
+            richTextBoxMessages.Location = new Point(29, 714);
             richTextBoxMessages.Margin = new Padding(4, 5, 4, 5);
             richTextBoxMessages.Name = "richTextBoxMessages";
-            richTextBoxMessages.Size = new Size(618, 126);
+            richTextBoxMessages.Size = new Size(618, 143);
             richTextBoxMessages.TabIndex = 10;
             richTextBoxMessages.Text = "";
             // 
@@ -119,7 +119,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label6.Location = new Point(29, 701);
+            label6.Location = new Point(29, 684);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(112, 25);

@@ -29,7 +29,7 @@ namespace UI
             {
                 var syntaxTree = parser.ParseText(); // ѕроизводим синтаксический (и лексический, естественно, тоже) анализ текста.
 
-                syntaxTreeView.Nodes.Add(viewNodeCreator.CreatViewNode(syntaxTree));
+                syntaxTreeView.Nodes.Add(viewNodeCreator.CreatViewNode(syntaxTree)); // ќтображаем полученное синтаксическое дерево.
                 richTextBoxMessages.AppendText("“екст правильный"); // ≈сли дошли до сюда, то в тексте не было ошибок. —ообщаем об этом.
             }
             catch (SynAnException synAnException)

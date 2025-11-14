@@ -2,64 +2,86 @@
 
 namespace UI
 {
+    /// <summary>
+    /// Посетитель для преобразования синтаксического дерева в иерархию TreeNode для отображения в TreeView.
+    /// </summary>
     public class ViewNodeCreator : IVisitor
     {
         private Dictionary<BaseNode, TreeNode> parentsToTreeNodeMap = [];
         private Stack<InnerNode> parentsStack = [];
 
-        private TreeNode? topTreeNode { get; set; }
+        private TreeNode? TopTreeNode { get; set; }
 
-        private InnerNode? curNode { get; set; }
-        
+        private InnerNode? CurNode { get; set; }
+
+        /// <summary>
+        /// Создает TreeNode из синтаксического дерева для отображения в пользовательском интерфейсе.
+        /// </summary>
+        /// <param name="tree">Синтаксическое дерево для преобразования.</param>
+        /// <returns>Корневой узел TreeView, представляющий синтаксическое дерево.</returns>
         public TreeNode CreatViewNode(SyntaxTree tree)
         {
             ArgumentNullException.ThrowIfNull(tree);
 
             parentsToTreeNodeMap.Clear();
             parentsStack.Clear();
-            topTreeNode = null;
-            curNode = null;
+            TopTreeNode = null;
+            CurNode = null;
 
             tree.Accept(this);
-            return topTreeNode ?? throw new NullReferenceException("Сгенерированный узел");
+            return TopTreeNode ?? throw new NullReferenceException("Сгенерированный узел");
         }
 
+        /// <summary>
+        /// Обрабатывает конечный узел синтаксического дерева, создавая соответствующий TreeNode.
+        /// </summary>
+        /// <param name="node">Конечный узел для обработки.</param>
         public void VisitEndNode(EndNode node)
         {
-            if (curNode == null)
+            if (CurNode == null)
             {
-                topTreeNode = new TreeNode($"\"{node.Name}\"");
+                TopTreeNode = new TreeNode($"\"{node.Name}\"");
                 return;
             }
 
             MoveToParent(node);
-            parentsToTreeNodeMap[curNode].Nodes.Add(new TreeNode($"\"{node.Name}\""));
+            parentsToTreeNodeMap[CurNode].Nodes.Add(new TreeNode($"\"{node.Name}\""));
         }
 
+        /// <summary>
+        /// Обрабатывает внутренний узел синтаксического дерева, создавая соответствующий TreeNode и управляя иерархией.
+        /// </summary>
+        /// <param name="node">Внутренний узел для обработки.</param>
         public void VisitInnerNode(InnerNode node)
         {
-            if (curNode == null)
+            if (CurNode == null)
             {
-                topTreeNode = new TreeNode(node.Name);
-                curNode = node;
-                parentsToTreeNodeMap[node] = topTreeNode;
+                TopTreeNode = new TreeNode(node.Name);
+                CurNode = node;
+                parentsToTreeNodeMap[node] = TopTreeNode;
                 return;
             }
 
             if (parentsStack.Count > 0) MoveToParent(node);
 
             var newTreeNode = new TreeNode(node.Name);
-            parentsToTreeNodeMap[curNode].Nodes.Add(newTreeNode);
+            parentsToTreeNodeMap[CurNode].Nodes.Add(newTreeNode);
             parentsToTreeNodeMap[node] = newTreeNode;
 
-            parentsStack.Push(curNode);
-            curNode = node;
+            parentsStack.Push(CurNode);
+            CurNode = node;
         }
 
+        /// <summary>
+        /// Находит корректного родительского узла в стеке для указанного дочернего узла.
+        /// </summary>
+        /// <param name="children">Дочерний узел, для которого ищется родитель.</param>
         private void MoveToParent(BaseNode children)
         {
-            while (!curNode.Childrens.Contains(children))
-                curNode = parentsStack.Pop();
+            ArgumentNullException.ThrowIfNull(CurNode);
+
+            while (!CurNode.Childrens.Contains(children))
+                CurNode = parentsStack.Pop();
         }
     }
 }

@@ -42,12 +42,7 @@ public class Parser : IParser
         B(out BaseNode b2Node);
         SPrime(out BaseNode sPrimeNode);
 
-        var newNode = new InnerNode(nameof(S));
-        newNode.Childrens.Add(b1Node);
-        newNode.Childrens.Add(b2Node);
-        newNode.Childrens.Add(sPrimeNode);
-
-        resultNode = newNode;
+        resultNode = CreateInnerNode(nameof(S), b1Node, b2Node, sPrimeNode);
     }
 
     /// <summary>
@@ -64,11 +59,7 @@ public class Parser : IParser
         A(out BaseNode aNode);
         SPrime(out BaseNode sPrimeNode);
 
-        var nodeNode = new InnerNode(nameof(SPrime));
-        nodeNode.Childrens.Add(aNode);
-        nodeNode.Childrens.Add(sPrimeNode);
-
-        resultNode = nodeNode;
+        resultNode = CreateInnerNode(nameof(SPrime), aNode, sPrimeNode);
     }
 
     /// <summary>
@@ -76,13 +67,12 @@ public class Parser : IParser
     /// </summary>
     private void A(out BaseNode resultNode)
     {
-        var newNode = new InnerNode(nameof(A));
+        InnerNode newNode = new(nameof(A));
         var lastToken = curToken;
 
         if (curToken.Type == TokenKind.Identifier)
         {
             ReadNextToken();
-
             A(out BaseNode a1Node);
             A(out BaseNode a2Node);
 
@@ -92,8 +82,8 @@ public class Parser : IParser
         }
         else if (curToken.Type == TokenKind.Number)
         {
-            newNode.Childrens.Add(new EndNode(lastToken));
             ReadNextToken();
+            newNode.Childrens.Add(new EndNode(lastToken));
         }
         else ThrowSyntaxError("Ожидалось продолжение текста.");
 
@@ -115,6 +105,19 @@ public class Parser : IParser
         else ThrowSyntaxError("Ожидалось слово из букв");
 
         resultToken = newNode;
+    }
+
+    /// <summary>
+    /// Создаёт внутренний узел с указанными именем и потомками.
+    /// </summary>
+    private static InnerNode CreateInnerNode(string name, params BaseNode[] childrens)
+    {
+        var newNode = new InnerNode(name);
+
+        foreach (var children in childrens)
+            newNode.Childrens.Add(children);
+
+        return newNode;
     }
 
     /// <summary>
