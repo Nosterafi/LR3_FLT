@@ -48,13 +48,13 @@
         void VisitNumberNode(NumberNode node);
 
         /// <summary>
-        /// Обрабатывает конечный узел, соответствующий буквенного слова.
+        /// Обрабатывает конечный узел, соответствующий буквенному слову.
         /// </summary>
         /// <param name="node">Узел для обработки.</param>
         void VisitIdentifierNode(IdentifierNode node);
 
         /// <summary>
-        /// Обрабатывает конечный узел, соответствующий буквенного сл.
+        /// Обрабатывает конечный узел, соответствующий пустому порождению.
         /// </summary>
         /// <param name="node">Узел для обработки.</param>
         void VisitEmptyNode(EmptyNode node);
