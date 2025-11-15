@@ -32,11 +32,25 @@ namespace UI
             return TopTreeNode ?? throw new NullReferenceException("Сгенерированный узел");
         }
 
+        public void VisitSNode(SNode node) => VisitInnerNode(node);
+
+        public void VisitSPrimeNode(SPrimeNode node) => VisitInnerNode(node);
+
+        public void VisitANode(ANode node) => VisitInnerNode(node);
+
+        public void VisitBNode(BNode node) => VisitInnerNode(node);
+
+        public void VisitNumberNode(NumberNode node) => VisitEndNode(node);
+
+        public void VisitIdentifierNode(IdentifierNode node) => VisitEndNode(node);
+
+        public void VisitEmptyNode(EmptyNode node) => VisitEndNode(node);
+
         /// <summary>
         /// Обрабатывает конечный узел синтаксического дерева, создавая соответствующий TreeNode.
         /// </summary>
         /// <param name="node">Конечный узел для обработки.</param>
-        public void VisitEndNode(EndNode node)
+        private void VisitEndNode(EndNode node)
         {
             if (CurNode == null)
             {
@@ -52,7 +66,7 @@ namespace UI
         /// Обрабатывает внутренний узел синтаксического дерева, создавая соответствующий TreeNode и управляя иерархией.
         /// </summary>
         /// <param name="node">Внутренний узел для обработки.</param>
-        public void VisitInnerNode(InnerNode node)
+        private void VisitInnerNode(InnerNode node)
         {
             if (CurNode == null)
             {

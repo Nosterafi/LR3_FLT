@@ -6,7 +6,7 @@ namespace Parsing.Tree
     /// <summary>
     /// Представляет конечный узел синтаксического дерева, содержащий токен.
     /// </summary>
-    public class EndNode(Token? value = null) : BaseNode
+    public abstract class EndNode(Token? value = null) : BaseNode
     {
         private readonly Token? value = value;
 
@@ -21,12 +21,5 @@ namespace Parsing.Tree
         /// <exception cref="InvalidOperationException">Выбрасывается, если узел не содержит токен.</exception>
         public TokenKind ValueType => value?.Type ??
             throw new InvalidOperationException("У данного узла отсутствует токен-значение");
-
-        /// <summary>
-        /// Принимает посетителя для обработки конечного узла.
-        /// </summary>
-        /// <param name="visitor">Посетитель для обработки узла.</param>
-        public override void Accept(IVisitor visitor) =>
-            visitor.VisitEndNode(this);
     }
 }

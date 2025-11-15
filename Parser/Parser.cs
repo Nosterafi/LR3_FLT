@@ -1,6 +1,7 @@
 ﻿using LexicalAnalysis;
 using LexicalMachine;
 using Parsing.Tree;
+using System.Xml.Linq;
 
 namespace Parsing;
 
@@ -29,95 +30,86 @@ public class Parser : IParser
     /// </summary>
     public SyntaxTree ParseText()
     {
-        S(out BaseNode sNodes);
+        S(out SNode sNodes);
         return new SyntaxTree(sNodes);
     }
 
     /// <summary>
     /// Метод для нетерминала S.
     /// </summary>
-    private void S(out BaseNode resultNode)
+    private void S(out SNode resultNode)
     {
-        B(out BaseNode b1Node);
-        B(out BaseNode b2Node);
-        SPrime(out BaseNode sPrimeNode);
+        B(out BNode b1Node);
+        B(out BNode b2Node);
+        SPrime(out SPrimeNode sPrimeNode);
 
-        resultNode = CreateInnerNode(nameof(S), b1Node, b2Node, sPrimeNode);
+        resultNode = new SNode();
+        resultNode.Childrens.Add(b1Node);
+        resultNode.Childrens.Add(b2Node);
+        resultNode.Childrens.Add(sPrimeNode);
     }
 
     /// <summary>
     /// Метод для нетерминала S'.
     /// </summary>
-    private void SPrime(out BaseNode resultNode)
+    private void SPrime(out SPrimeNode resultNode)
     {
+        resultNode = new SPrimeNode();
+
         if (curToken.Type == TokenKind.EndOfText)
         {
-            resultNode = new EndNode();
+            resultNode.Childrens.Add(new EmptyNode());
             return;
         }
 
-        A(out BaseNode aNode);
-        SPrime(out BaseNode sPrimeNode);
+        A(out ANode aNode);
+        SPrime(out SPrimeNode sPrimeNode);
 
-        resultNode = CreateInnerNode(nameof(SPrime), aNode, sPrimeNode);
+        resultNode.Childrens.Add(aNode);
+        resultNode.Childrens.Add(sPrimeNode);
     }
 
     /// <summary>
     /// Метод для нетерминала A.
     /// </summary>
-    private void A(out BaseNode resultNode)
+    private void A(out ANode resultNode)
     {
-        InnerNode newNode = new(nameof(A));
+        resultNode = new ANode();
         var lastToken = curToken;
 
         if (curToken.Type == TokenKind.Identifier)
         {
             ReadNextToken();
-            A(out BaseNode a1Node);
-            A(out BaseNode a2Node);
+            A(out ANode a1Node);
+            A(out ANode a2Node);
 
-            newNode.Childrens.Add(new EndNode(lastToken));
-            newNode.Childrens.Add(a1Node);
-            newNode.Childrens.Add(a2Node);
+            resultNode.Childrens.Add(new IdentifierNode(lastToken));
+            resultNode.Childrens.Add(a1Node);
+            resultNode.Childrens.Add(a2Node);
         }
         else if (curToken.Type == TokenKind.Number)
         {
             ReadNextToken();
-            newNode.Childrens.Add(new EndNode(lastToken));
+            resultNode.Childrens.Add(new NumberNode(lastToken));
         }
         else ThrowSyntaxError("Ожидалось продолжение текста.");
-
-        resultNode = newNode;
     }
 
     /// <summary>
     /// Метод для нетерминала B.
     /// </summary>
-    private void B(out BaseNode resultToken)
+    private void B(out BNode resultToken)
     {
-        var newNode = new InnerNode(nameof(B));
+        var newNode = new BNode();
 
         if (curToken.Type == TokenKind.Identifier)
         {
-            newNode.Childrens.Add(new EndNode(curToken));
+            newNode.Childrens.Add(new IdentifierNode(curToken));
             ReadNextToken();
         }
         else ThrowSyntaxError("Ожидалось слово из букв");
 
         resultToken = newNode;
-    }
-
-    /// <summary>
-    /// Создаёт внутренний узел с указанными именем и потомками.
-    /// </summary>
-    private static InnerNode CreateInnerNode(string name, params BaseNode[] childrens)
-    {
-        var newNode = new InnerNode(name);
-
-        foreach (var children in childrens)
-            newNode.Childrens.Add(children);
-
-        return newNode;
     }
 
     /// <summary>
