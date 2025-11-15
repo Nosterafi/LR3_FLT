@@ -34,9 +34,13 @@ namespace UI
 
         public void VisitSNode(SNode node) => VisitInnerNode(node);
 
-        public void VisitSPrimeNode(SPrimeNode node) => VisitInnerNode(node);
+        public void VisitSPrime1Node(SPrime1Node node) => VisitInnerNode(node);
 
-        public void VisitANode(ANode node) => VisitInnerNode(node);
+        public void VisitSPrime2Node(SPrime2Node node) => VisitInnerNode(node);
+
+        public void VisitA1Node(A1Node node) => VisitInnerNode(node);
+
+        public void VisitA2Node(A2Node node) => VisitInnerNode(node);
 
         public void VisitBNode(BNode node) => VisitInnerNode(node);
 

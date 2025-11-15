@@ -1,7 +1,6 @@
 ﻿using LexicalAnalysis;
 using LexicalMachine;
 using Parsing.Tree;
-using System.Xml.Linq;
 
 namespace Parsing;
 
@@ -54,7 +53,7 @@ public class Parser : IParser
     /// </summary>
     private void SPrime(out SPrimeNode resultNode)
     {
-        resultNode = new SPrimeNode();
+        resultNode = new SPrime2Node();
 
         if (curToken.Type == TokenKind.EndOfText)
         {
@@ -65,6 +64,7 @@ public class Parser : IParser
         A(out ANode aNode);
         SPrime(out SPrimeNode sPrimeNode);
 
+        resultNode = new SPrime1Node();
         resultNode.Childrens.Add(aNode);
         resultNode.Childrens.Add(sPrimeNode);
     }
@@ -74,8 +74,8 @@ public class Parser : IParser
     /// </summary>
     private void A(out ANode resultNode)
     {
-        resultNode = new ANode();
         var lastToken = curToken;
+        resultNode = new A1Node();
 
         if (curToken.Type == TokenKind.Identifier)
         {
@@ -90,6 +90,8 @@ public class Parser : IParser
         else if (curToken.Type == TokenKind.Number)
         {
             ReadNextToken();
+
+            resultNode = new A2Node();
             resultNode.Childrens.Add(new NumberNode(lastToken));
         }
         else ThrowSyntaxError("Ожидалось продолжение текста.");
@@ -100,16 +102,14 @@ public class Parser : IParser
     /// </summary>
     private void B(out BNode resultToken)
     {
-        var newNode = new BNode();
+        resultToken = new BNode();
 
         if (curToken.Type == TokenKind.Identifier)
         {
-            newNode.Childrens.Add(new IdentifierNode(curToken));
+            resultToken.Childrens.Add(new IdentifierNode(curToken));
             ReadNextToken();
         }
         else ThrowSyntaxError("Ожидалось слово из букв");
-
-        resultToken = newNode;
     }
 
     /// <summary>

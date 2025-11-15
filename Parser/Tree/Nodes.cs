@@ -1,29 +1,43 @@
 ﻿using LexicalAnalysis;
-using LexicalMachine;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
+///<summary>
+/// Классы узлов дерева.
+/// Нумерованные названия обозначают классы, соответствующие разным альтернативам нетерминала.
+///</summary>
 namespace Parsing.Tree
 {
+    public abstract class SPrimeNode() : InnerNode("SPrime");
+
+    public abstract class ANode() : InnerNode("A");
+
     public class SNode() : InnerNode("S")
     {
         public override void Accept(IVisitor visitor) =>
             visitor.VisitSNode(this);
     }
 
-    public class SPrimeNode() : InnerNode("SPrime")
+    public class SPrime1Node : SPrime2Node
     {
         public override void Accept(IVisitor visitor) =>
-            visitor.VisitSPrimeNode(this);
+            visitor.VisitSPrime1Node(this);
     }
 
-    public class ANode() : InnerNode("A")
+    public class SPrime2Node : SPrimeNode
     {
         public override void Accept(IVisitor visitor) =>
-            visitor.VisitANode(this);
+            visitor.VisitSPrime2Node(this);
+    }
+
+    public class A1Node : ANode
+    {
+        public override void Accept(IVisitor visitor) =>
+            visitor.VisitA1Node(this);
+    }
+
+    public class A2Node : ANode
+    {
+        public override void Accept(IVisitor visitor) =>
+            visitor.VisitA2Node(this);
     }
 
     public class BNode() : InnerNode("B")
