@@ -16,7 +16,7 @@ namespace Parsing.Tree
             visitor.VisitSNode(this);
     }
 
-    public class SPrime1Node : SPrime2Node
+    public class SPrime1Node : SPrimeNode
     {
         public override void Accept(IVisitor visitor) =>
             visitor.VisitSPrime1Node(this);
